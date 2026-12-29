@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Undangan Pernikahan · Taufiq &amp; Putri</title>
+<meta property="og:title" content="Undangan Pernikahan · Taufiq &amp; Putri">
+<meta property="og:description" content="Undangan pribadi untuk Anda. Buka melalui tautan yang kami kirimkan.">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{min-height:100svh;margin:0;padding:24px;background:radial-gradient(ellipse at 50% 100%,#26455a,#0b1c32 72%);display:grid;place-items:center;text-align:center;color:#fff7ed;font:1rem/1.65 system-ui}
+main{max-width:29rem;border:1px solid #caa974;outline:1px solid #caa97466;outline-offset:6px;padding:50px 25px}
+header{color:#eccb92;font:italic 1.6rem Georgia}
+header:after{content:"✧";display:block;margin-top:24px}
+h1{font:normal 2.15rem/1.12 Georgia;margin:18px auto}
+p{color:#d1dee7;margin:0 auto;max-width:22rem}
+button{margin-top:24px;background:#eccb92;color:#10263a;font:600 1rem system-ui;padding:14px 24px;border:none;border-radius:3px;cursor:pointer}
+button:disabled{opacity:.65}
+</style></head>
+<body><main><header>Taufiq &amp; Putri</header><h1 id="title" aria-live="polite">Undangan ini bersifat pribadi.</h1><p id="note">Gunakan tautan pribadi yang dikirimkan kepada Anda.</p><button id="open" hidden>Buka undangan</button></main>
+<script>
+(() => {
+  'use strict';
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzJ81Uai94GQVAUHDXcjXRYxq9ubPPwwFUsZr9lw5PiX9doagmf25XMq5l4XoI46Dia-g/exec';
+  const codes = new URLSearchParams(location.search).getAll('i');
+  const invitation = codes.length === 1 ? codes[0] : '';
+  if (!/^[a-f0-9]{48}$/.test(invitation)) return;
+  const title = document.getElementById('title'), note = document.getElementById('note'), button = document.getElementById('open');
+  function show(heading, message, action, label) {
+    title.textContent = heading; note.textContent = message;
+    button.hidden = !action; button.disabled = false; button.onclick = action || null;
+    if (action) button.textContent = label;
+  }
+  // A single readwrite transaction prevents two tabs from generating different credentials.
+  function deviceKey() {
+    return new Promise((resolve,reject) => {
+      const dbRequest = indexedDB.open('tp-invitation-access',1);
+      dbRequest.onupgradeneeded = () => dbRequest.result.createObjectStore('credentials');
+      dbRequest.onerror = () => reject(dbRequest.error);
+      dbRequest.onsuccess = () => {
+        const db = dbRequest.result, tx = db.transaction('credentials','readwrite');
+        const store = tx.objectStore('credentials'), read = store.get('browser');
+        let value;
+        read.onsuccess = () => {
+          value = read.result;
+          if (!value) {
+            value = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,'0')).join('');
+            store.add(value,'browser');
+          }
+        };
+        tx.oncomplete = () => { db.close(); resolve(value); };
+        tx.onabort = () => { db.close(); reject(tx.error); };
+      };
+    });
+  }
+  async function request(action,fields={}) {
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),30000);
+    try {
+      const device=await deviceKey();
+      const res=await fetch(endpoint,{method:'POST',credentials:'omit',cache:'no-store',
+        referrerPolicy:'no-referrer',signal:controller.signal,
+        body:new URLSearchParams({...fields, invitation, device, action:'batam.'+action})});
+      if (!res.ok) throw Error('network');
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+  async function verify(action) {
+    button.disabled = true; note.textContent = 'Sedang memeriksa tautan Anda…';
+    try {
+      if (!window.DecompressionStream) throw new Error('browser');
+      const data = await request(action);
+      if (data.state === 'private') return show('Undangan ini bersifat pribadi.','Gunakan tautan Anda sendiri atau buka kembali melalui browser yang pertama digunakan.');
+      if (data.event !== 'batam') throw new Error('network');
+      if (data.state === 'ready') return show('Undangan untuk Anda','Buka di browser yang ingin Anda gunakan kembali untuk RSVP dan e-tiket.',() => verify('open'),'Buka undangan');
+      if (data.state !== 'open' || !data.page || !data.name) throw new Error('network');
+      const bytes = Uint8Array.from(atob(data.page), c => c.charCodeAt(0));
+      const html = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      window.tpGuestName = data.name;
+      window.tpClosed = data.closed;
+      window.tpCloseAt = data.closeAt;
+      window.tpRequest = async (action, fields={}) => {
+        const result=await request(action,fields);
+        if(result.state==='private'){location.reload();throw Error('revoked');}
+        return result;
+      };
+      document.open(); document.write(html); document.close();
+    } catch (err) {
+      show('Undangan belum terbuka', err.message === 'browser' ? 'Silakan gunakan Chrome, Edge, Firefox, atau Safari versi terbaru.' : 'Periksa koneksi dan izinkan penyimpanan situs di browser ini, lalu coba lagi.',() => verify('status'),'Coba lagi');
+    }
+  }
+  title.textContent = 'Memeriksa undangan…'; verify('status');
+})();
+</script></body></html>
