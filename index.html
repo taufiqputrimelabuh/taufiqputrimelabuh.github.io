@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<script>
+  // Keep the original origin and URL for previously issued private invitations.
+  const query = new URLSearchParams(location.search);
+  if (!query.has('i')) location.replace('./padang/' + (query.get('lang') === 'en' ? '?lang=en' : ''));
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=./padang/"></noscript>
 <title>Undangan Pernikahan · Taufiq &amp; Putri</title>
 <meta property="og:title" content="Undangan Pernikahan · Taufiq &amp; Putri">
 <meta property="og:description" content="Ahad, 21 Maret 2027 · Padang">
