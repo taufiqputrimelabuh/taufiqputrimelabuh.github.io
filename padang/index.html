@@ -446,7 +446,7 @@ footer .logo{color:var(--gading)}
   </div>
   <div class="navright">
     <div class="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id" class="on" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-label="English">EN</button></div>
-<a href="#lokasi" class="btn" data-i18n="nav.loc">Lokasi</a>
+<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=Undangan%20Taufiq%20%26%20Putri%20%C2%B7%20Padang%2C%2021%20Maret%202027%20https%3A%2F%2Ftaufiqputrimelabuh.github.io%2Fpadang%2F" data-i18n="share">Bagikan</a>
   </div>
 </div></nav>
 <div class="selvedge" aria-hidden="true"></div>
@@ -905,6 +905,8 @@ function applyLang(l){
   document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===l);b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l));});if(window._bgmPaint)window._bgmPaint();
   renderRundown();
 if(window._galPaint)window._galPaint();
+  var invitation=l==='en'?'Taufiq & Putri · Padang, 21 March 2027 https://taufiqputrimelabuh.github.io/padang/?lang=en':'Undangan Taufiq & Putri · Padang, 21 Maret 2027 https://taufiqputrimelabuh.github.io/padang/';
+  document.querySelectorAll('[data-i18n="share"]').forEach(function(a){a.href='https://wa.me/?text='+encodeURIComponent(invitation);});
   var calendarButton=document.getElementById('calBtn');if(calendarButton)calendarButton.href=calUrl();
 
 }
@@ -1030,7 +1032,7 @@ if(Date.now() >= Date.parse('2027-03-21T16:00:00+07:00')){
  Object.assign(I18N.id,{'hero.story':'Terima kasih telah merayakan hari bahagia kami.','open.details':'Lihat kenangan'});
  Object.assign(I18N.en,{'hero.story':'Thank you for celebrating our wedding with us.','open.details':'Our memories'});
  document.querySelector('[data-i18n="open.details"]').href='#galeri';
- document.querySelector('[data-i18n="share"]').remove();
+ document.querySelectorAll('[data-i18n="share"],#calBtn').forEach(function(a){a.remove();});
  applyLang(curLang);
 }
 </script>
