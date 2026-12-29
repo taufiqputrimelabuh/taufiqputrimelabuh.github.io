@@ -417,6 +417,13 @@ footer .logo{color:var(--gading)}
 .logo{font-size:28px}
 .hero h1 .amp{font-size:.62em;margin:4px auto}
 .hero h1{font-weight:600}
+.gift-status:empty{display:none}
+.gift-status{font-size:13px;color:var(--marun);text-align:center}
+.gcard .big{font-variant-numeric:tabular-nums;user-select:all;overflow-wrap:anywhere}
+.gcard .btn:disabled{cursor:wait;opacity:.65}
+.gcard.addr .gi{background:rgba(110,20,35,.1)}
+.gcard.addr .gi svg{stroke:var(--marun)}
+@media(max-width:920px){.ggrid{grid-template-columns:1fr;max-width:540px}}
 .dk.jw{background:linear-gradient(150deg,#984259,#53091b)}
 .dk.mn{background:linear-gradient(150deg,#80152d,#470719)}
 .dk.ac{background:linear-gradient(150deg,#854430,#570c22)}
@@ -442,6 +449,7 @@ footer .logo{color:var(--gading)}
     <a href="#detail" data-i18n="nav.detail">Detail</a>
     <a href="#countdown" data-i18n="nav.cd">Hitung Mundur</a>
 
+    <a href="#gift" data-i18n="nav.gift">Hadiah</a>
     <a href="#lokasi" data-i18n="nav.loc">Lokasi</a>
   </div>
   <div class="navright">
@@ -573,6 +581,33 @@ footer .logo{color:var(--gading)}
   <div id="cdDone" style="display:none;font-family:var(--serif);font-size:24px;color:var(--marun);margin-top:14px"></div>
 </div></section>
 
+<!-- GIFT -->
+<section class="gift" id="gift"><div class="wrap">
+  <div class="shead"><span class="kicker c" data-i18n="g.kicker">Tanda Kasih</span><h2 data-i18n="g.h2">Hadiah</h2><p class="muted" data-i18n="g.p" style="max-width:520px;margin:8px auto 0">Doa restu &amp; kehadiran Anda adalah hadiah terindah. Namun bila ingin memberi tanda kasih, kami sediakan pilihan berikut.</p></div>
+  <div class="ggrid">
+    <div class="gcard addr">
+      <div class="gi"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6B54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3 13h18M12 9v11.5"/><path d="M12 9C10 9 8 8 8 6.2A2 2 0 0 1 12 6c0 1.8 0 3 0 3Zm0 0c2 0 4-1 4-2.8A2 2 0 0 0 12 6c0 1.8 0 3 0 3Z"/></svg></div>
+      <h3 data-i18n="g.addrT">Kirim ke Alamat</h3>
+      <div class="val"><b>Taufiqulhadi &amp; Yolla Yulia Putri</b><br><span class="muted" data-i18n="g.addrP">Demi privasi, alamat pengiriman kami bagikan secara pribadi melalui WhatsApp.</span></div>
+<button type="button" class="btn ghost" id="addrWa" data-i18n="g.addrBtn">Minta Alamat via WhatsApp</button><div role="status" class="gift-status"></div>
+    </div>
+    <div class="gcard bank" data-bank="bca">
+      <div class="gi"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#6E1423" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 9.5v9M9.5 9.5v9M14.5 9.5v9M19 9.5v9"/><path d="M2.5 20.5h19"/></svg></div>
+      <h3 data-i18n="g.bankT">Transfer Bank</h3>
+      <div class="val"><b>Bank BCA</b><br><span class="big" aria-live="polite" data-field="giftRek" style="display:none"></span><span data-field="rekMask" class="muted" style="letter-spacing:2px">•••• •••• •••• ••••</span><br><span data-i18n="g.anM">a.n. Taufiqulhadi</span></div>
+      <button class="btn ghost" data-field="showRek" data-i18n="g.showRek">Tampilkan No. Rekening</button>
+      <button class="btn ghost" data-field="copyRek" data-i18n="g.copyRek" style="display:none">Salin No. Rekening</button><div role="status" class="gift-status"></div>
+    </div>
+    <div class="gcard bank" data-bank="mandiri">
+      <div class="gi"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#6E1423" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 9.5v9M9.5 9.5v9M14.5 9.5v9M19 9.5v9"/><path d="M2.5 20.5h19"/></svg></div>
+      <h3 data-i18n="g.bankT">Transfer Bank</h3>
+      <div class="val"><b>Bank Mandiri</b><br><span class="big" aria-live="polite" data-field="giftRek" style="display:none"></span><span data-field="rekMask" class="muted" style="letter-spacing:2px">•••• •••• •••• ••••</span><br><span data-i18n="g.anB">a.n. Yolla Yulia Putri</span></div>
+      <button class="btn ghost" data-field="showRek" data-i18n="g.showRek">Tampilkan No. Rekening</button>
+      <button class="btn ghost" data-field="copyRek" data-i18n="g.copyRek" style="display:none">Salin No. Rekening</button><div role="status" class="gift-status"></div>
+    </div>
+  </div>
+</div></section>
+
 <!-- LOKASI -->
 <section class="lok" id="lokasi"><div class="wrap">
   <div class="shead"><span class="kicker c" data-i18n="l.kicker">Lokasi</span><h2 style="font-size:clamp(32px,6vw,48px);margin-top:8px" data-i18n="l.h2">Temukan Kami di Sini</h2></div>
@@ -644,6 +679,7 @@ var I18N={
   "nav.story": "Love Story",
   "nav.detail": "Detail",
   "nav.cd": "Hitung Mundur",
+  "nav.gift": "Hadiah",
   "nav.loc": "Lokasi",
   "hero.kicker": "Undangan Pernikahan · Padang",
   "pi.lead": "Dengan penuh suka cita kami mengundang",
@@ -715,6 +751,18 @@ var I18N={
   "cd.year": "Tahun",
   "cd.dow": "Ahad",
   "cd.dayl": "Hari",
+  "g.kicker": "Tanda Kasih",
+  "g.h2": "Hadiah",
+  "g.p": "Doa restu & kehadiran Anda adalah hadiah terindah. Namun bila ingin memberi tanda kasih, kami sediakan pilihan berikut.",
+  "g.addrT": "Kirim ke Alamat",
+  "g.copyAddr": "Salin Alamat",
+  "g.bankT": "Transfer Bank",
+  "g.an": "a.n. Taufiqulhadi",
+  "g.anM": "a.n. Taufiqulhadi",
+  "g.anB": "a.n. Yolla Yulia Putri",
+  "g.copyRek": "Salin No. Rekening",
+  "g.show": "Tampilkan Alamat",
+  "g.showRek": "Tampilkan No. Rekening",
   "a11y.skip": "Lewati ke konten",
   "l.kicker": "Lokasi",
   "l.h2": "Temukan Kami di Sini",
@@ -759,10 +807,16 @@ var I18N={
   "dm.acP": "Peusijuek, mengiringi langkah baru dengan doa dan harapan baik.",
   "dm.acA": "Busana adat Aceh",
   "g2.note": "Momen ini kami bagikan untuk menemani kebahagiaan bersama. Mohon tidak menyebarluaskan foto tanpa izin kami.",
+  "g.addrP": "Demi privasi, alamat pengiriman kami bagikan secara pribadi melalui WhatsApp.",
+  "g.addrBtn": "Minta Alamat via WhatsApp",
   "l.musala": "Musala",
   "l.musalaV": "Tersedia di lingkungan SMKN 2 Padang",
   "l.musalaS": "Sholat Dzuhur & Ashar berjamaah. Panitia siap mengarahkan.",
   "hero.story": "Tiga tradisi, satu perjalanan menuju pelaminan.",
+  "g.loading": "Mohon tunggu…",
+  "g.retry": "Belum bisa dimuat. Tekan tombol untuk mencoba lagi.",
+  "g.manual": "Nomor sudah dipilih. Gunakan menu Salin.",
+  "g.message": "Assalamu’alaikum, saya ingin mengirim tanda kasih untuk Taufiq & Putri. Boleh minta alamat pengirimannya?",
   "share": "Bagikan",
   "open.details": "Lihat acara"
  },
@@ -771,6 +825,7 @@ var I18N={
   "nav.story": "Love Story",
   "nav.detail": "Details",
   "nav.cd": "Countdown",
+  "nav.gift": "Gift",
   "nav.loc": "Location",
   "hero.kicker": "Wedding invitation · Padang",
   "pi.lead": "With heartfelt joy, we cordially invite",
@@ -814,6 +869,11 @@ var I18N={
   "dm.jwW": "Akad · 08.00",
   "ru.h3": "Order of Events",
   "ru.sub": "Sunday, 21 March 2027 — Gedung Serbaguna SMKN 2 Padang",
+  "g.anM": "Account name: Taufiqulhadi",
+  "g.anB": "Account name: Yolla Yulia Putri",
+  "g.an": "Account name: Taufiqulhadi",
+  "g.addrP": "For privacy, we share our delivery address personally via WhatsApp.",
+  "g.addrBtn": "Request Address via WhatsApp",
   "l.fullAddress": "Jl. dr. Sutomo No. 5, Simpang Haru, Padang Timur",
   "l.region": "Padang, West Sumatra",
   "dr.p": "We warmly invite you to wear attire in the following tones:",
@@ -856,6 +916,15 @@ var I18N={
   "cd.year": "Year",
   "cd.dow": "Sunday",
   "cd.dayl": "Day",
+  "g.kicker": "A Token of Love",
+  "g.h2": "Wedding Gift",
+  "g.p": "Your prayers and presence are the greatest gift. However, if you wish to share a token of love, here are the options.",
+  "g.addrT": "Send to Address",
+  "g.copyAddr": "Copy Address",
+  "g.bankT": "Bank Transfer",
+  "g.copyRek": "Copy Account Number",
+  "g.show": "Show Address",
+  "g.showRek": "Show Account No.",
   "l.kicker": "Location",
   "l.h2": "Find Us Here",
   "l.date": "Date",
@@ -890,6 +959,10 @@ var I18N={
   "dm.acA": "Acehnese attire",
   "g2.note": "We share these moments to celebrate our happiness together. Kindly do not share these photos without our permission.",
   "hero.story": "Three traditions, one journey to the wedding celebration.",
+  "g.loading": "Please wait…",
+  "g.retry": "Unable to load. Press the button to retry.",
+  "g.manual": "Number selected. Choose Copy.",
+  "g.message": "Hello, I would like to send a gift to Taufiq & Putri. May I have the delivery address?",
   "share": "Share",
   "open.details": "Event details"
  }
@@ -952,6 +1025,65 @@ function tick(){var now=new Date();var diff=EVENT_TARGET-now;var dn=document.get
  cd_d.textContent=Math.floor(diff/864e5);cd_h.textContent=String(Math.floor(diff%864e5/36e5)).padStart(2,'0');
  cd_m.textContent=String(Math.floor(diff%36e5/6e4)).padStart(2,'0');cd_s.textContent=String(Math.floor(diff%6e4/1e3)).padStart(2,'0');}
 tick();setInterval(tick,1000);
+
+// Public Padang gift details. Requests have no invitation, device or RSVP data.
+(function(){
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzJ81Uai94GQVAUHDXcjXRYxq9ubPPwwFUsZr9lw5PiX9doagmf25XMq5l4XoI46Dia-g/exec';
+  const byId = id => document.getElementById(id);
+  async function requestDetail(key, trigger) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 18000);
+    const card = trigger.closest('.gcard');
+    const status = card.querySelector('[role=status]');
+    trigger.disabled = true;
+    status.textContent = I18N[curLang]['g.loading'];
+    try {
+      const response = await fetch(endpoint + '?padang=' + key, {
+        cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
+      });
+      if (!response.ok) throw Error();
+      const result = await response.json();
+      if (result.purpose !== key || typeof result.value !== 'string' ||
+          !/^\d{8,16}$/.test(result.value)) throw Error();
+      status.textContent = '';
+      return result.value;
+    } catch {
+      status.textContent = I18N[curLang]['g.retry'];
+    } finally {
+      clearTimeout(timeout);
+      trigger.disabled = false;
+    }
+  }
+  function connectBank(card) {
+    const field = name => card.querySelector('[data-field="' + name + '"]');
+    const show = field('showRek'), copy = field('copyRek'), number = field('giftRek');
+    const status = card.querySelector('[role=status]');
+    show.addEventListener('click', async () => {
+      const value = await requestDetail(card.dataset.bank, show);
+      if (!value) return;
+      number.textContent = value;
+      number.style.display = copy.style.display = '';
+      field('rekMask').style.display = show.style.display = 'none';
+      copy.focus({preventScroll:true});
+    });
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(number.textContent);
+        status.textContent = I18N[curLang].copied;
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren(number);
+        status.textContent = I18N[curLang]['g.manual'];
+      }
+    });
+  }
+  document.querySelectorAll('#gift [data-bank]').forEach(connectBank);
+  const contact = byId('addrWa');
+  contact.addEventListener('click', async () => {
+    const phone = await requestDetail('whatsapp', contact);
+    if (phone) location.assign('https://wa.me/' + phone + '?text=' + encodeURIComponent(I18N[curLang]['g.message']));
+  });
+})();
 
 /* ===== DETAIL sub-nav active ===== */
 document.querySelectorAll('.dnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.dnav a').forEach(function(x){x.classList.remove('on')});a.classList.add('on');});});
